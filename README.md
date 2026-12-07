@@ -22,6 +22,14 @@ Learn by building small C#/.NET 11 and Python applications: chat with models thr
 
 The booking page is configured by the recruiter in Google Calendar and shared by link. Anyone with that link can view the booking page, so the recruiter should review its title and account/profile details before sharing. The lab uses fictional data and does not represent an approved production deployment for the SAM recruiter.
 
+![Lab 11: diff → Ollama → rascunho de commit convencional → `git commit -m` manual. O desenvolvedor revisa e copia; o app nunca commit sozinho.](assets/lab-11-commit-generator.svg)
+
+## Lab 11 — commit message generator from a Git diff
+
+A local Ollama model turns a supplied Git diff into a draft conventional-commit message in Brazilian Portuguese. The developer reviews, copies, and runs `git commit -m` manually. The app never runs `git commit` and never persists the diff or the message.
+
+[Run Lab 11](11-commit-generator/README.md) · [Read the SPEC](specs/lab-11-commit-generator/SPEC.md) · [See the design decision](specs/lab-11-commit-generator/ADR-001.md)
+
 ## Lab 09 — one AI builds, another reviews
 
 [KISS AI Squad](09-ai-squad/README.md) combines SDD, business RAG, and Front/Back proposals with **adversarial review by another model**. Deterministic tests and critical findings block delivery; one correction round allows the candidate to be reevaluated. It includes a dashboard, a clearly labeled offline demo, and optional draft PR publishing. Agents work from structured proposals and controlled templates.
@@ -56,7 +64,7 @@ These exercises let you practice decisions that come up in AI work: what context
 
 ## Learning path
 
-Follow the sequence **00 → 01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 09 → 10**. Each lab is self-contained and has its own guide.
+Follow the sequence **00 → 01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 09 → 10 → 11**. Each lab is self-contained and has its own guide.
 
 | Stage | Lab | What you build | Technologies and specific prerequisites |
 |---|---|---|---|
@@ -71,6 +79,7 @@ Follow the sequence **00 → 01 → 02 → 03 → 04 → 05 → 06 → 07 → 08
 | 08 — Design as a specification | [Figma MCP + SDD + agents](08-sdd-figma-mcp/README.md) | Capture a spec in Figma, combine it with business context, and delegate; real Figma gate pending | .NET 11, MCP, Figma, RAG, and agents |
 | 09 — Independent review | [KISS AI Squad](09-ai-squad/README.md) | One model proposes, another reviews; tests, correction, and draft PR | .NET 11; two distinct Ollama models or the offline demo |
 | 10 — Recruiter workflow | [AI Recruiter Outreach + Google Calendar](10-ai-recruiter-calendar/README.md) | A local model drafts an invite from non-sensitive professional context; candidates book through a Google Calendar link. No email or contact access. | .NET 11, Ollama, and a Google Calendar appointment schedule link |
+| 11 — Commit messages | [Commit Message Generator](11-commit-generator/README.md) | A local model drafts a conventional-commit message from a Git diff; the developer reviews and runs `git commit -m` manually. | .NET 11, Ollama |
 
 **Start with 00** to get up and running with the Ollama API. **Explore 03** to kick the tires on a complete demo of asking questions about documents. Lab 01 is the external integration example; Labs 00, 02, 03, 04, and 05 can use models running on your machine.
 
@@ -178,6 +187,7 @@ dotnet build 05-rag-source-code/src/RagSourceCode.csproj
 python -m py_compile 06-rag-sqlite-vec/src/rag.py 06-rag-sqlite-vec/tests/test_rag.py
 dotnet build 07-sdd-agents-business-rag/tests/LabTests.csproj
 dotnet build 08-sdd-figma-mcp/tests/McpTests.csproj
+dotnet build 11-commit-generator/CommitGenerator.csproj
 ```
 
 Building does not require loaded models or a Spotify token; running each scenario does require its prerequisites. Lab 04 includes an HTTP integration test that needs no models: `pwsh -File 04-rag-top-k/tests/validate.ps1`. Lab 05 also has an HTTP test: `pwsh -File 05-rag-source-code/tests/validate.ps1`. The repository does not yet have a CI pipeline or tests covering every lab.
