@@ -19,6 +19,7 @@ Added at the user's direct request. Items removed from the roadmap remain outsid
 | 07 | SDD + agents + business RAG; complete kit and .NET 11 simulator | Core/tests approved; real integration and publication pending |
 | 08 | Figma-based specification via MCP + TL/Front/Back + RAG | Client and replay implemented; Figma link delivered as an accepted alternative; MCP capture and visual review not validated |
 | 09 | KISS AI Squad: SDD + RAG + development and review by separate models | Implemented; evidence and limitations in [VALIDATION.md](09-ai-squad/VALIDATION.md) |
+| 11 | Commit message generator from a Git diff | C#, .NET 11, Ollama | Drafts a conventional-commit message in Brazilian Portuguese from a supplied diff; the developer reviews and commits manually | — | Implemented in `11-commit-generator/`; build verified, live run needs Ollama |
 
 ## Shared completion criteria
 
